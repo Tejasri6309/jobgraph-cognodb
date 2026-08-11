@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobGraph - Job Recommendation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+        }
+
+        .navbar span {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #6b7280;
+            font-size: 17px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+        }
+
+        .search-box label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 13px 22px;
+            margin-left: 8px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .results-title {
+            margin-bottom: 20px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        .job-card h3 {
+            margin-bottom: 8px;
+            font-size: 21px;
+        }
+
+        .company {
+            color: #2563eb;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 92%;
+            }
+
+            .search-box input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .search-box button {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>JobGraph</h1>
+        <span>Powered by CognoDB</span>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <h2>Find Jobs Based on Your Skills</h2>
+            <p>
+                Explore job opportunities using graph-based skill matching.
+            </p>
+        </section>
+
+        <section class="search-box">
+
+            <form method="POST">
+
+                <label for="candidate_name">
+                    Candidate Name
+                </label>
+
+                <input
+                    type="text"
+                    id="candidate_name"
+                    name="candidate_name"
+                    placeholder="Enter candidate name"
+                    value="{{ candidate_name }}"
+                    required
+                >
+
+                <button type="submit">
+                    Find Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+        {% if candidate_name %}
+
+            <h2 class="results-title">
+                Recommended Jobs for {{ candidate_name }}
+            </h2>
+
+            {% if jobs %}
+
+                {% for job in jobs %}
+
+                    <div class="job-card">
+
+                        <h3>
+                            {{ job.job }}
+                        </h3>
+
+                        <p class="company">
+                            {{ job.company }}
+                        </p>
+
+                        <p>
+                            Matching Skills:
+                        </p>
+
+                        <div class="skills">
+
+                            {% for skill in job.matching_skills %}
+
+                                <span class="skill">
+                                    {{ skill }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    No matching jobs found for this candidate.
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
